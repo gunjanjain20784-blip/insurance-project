@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Insurance Prediction</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f4f4;
+}
+
+.container{
+width:50%;
+margin:auto;
+background:white;
+padding:20px;
+margin-top:40px;
+border-radius:8px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+padding:10px 20px;
+background:green;
+color:white;
+border:none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Insurance Price Prediction</h2>
+
+<form action="/predict" method="post">
+
+<label>Age</label>
+<input type="number" name="age" required>
+
+<label>BMI</label>
+<input type="number" step="0.1" name="bmi" required>
+
+<label>Children</label>
+<input type="number" name="children" required>
+
+<label>Smoker</label>
+<select name="smoker">
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+
+<button type="submit">Predict Insurance</button>
+
+</form>
+
+<h3>Predicted Insurance Charge : {{ prediction }}</h3>
+
+</div>
+
+</body>
+</html>
